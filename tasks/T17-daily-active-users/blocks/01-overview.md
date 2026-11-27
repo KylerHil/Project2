@@ -1,0 +1,9 @@
+## Project overview
+
+Tidepool is a habit-tracking mobile app for iOS and Android, built and run by Tidepool Labs. People use it to set small daily goals such as drinking water, stretching, or reading ten pages, and log each habit with a tap when they complete it. The app has about 180,000 registered accounts, of which roughly a third open it in a typical week. The growth team relies on a single headline number to judge whether onboarding experiments, reminder changes, and new features are working: daily active users, usually shortened to DAU.
+
+The `dailyActiveUsers` function is the one place in the analytics service where DAU is computed. It takes a list of activity events reported by the mobile clients and the list of user accounts, and returns, for each calendar date, the number of distinct users who were active on that date. Everything that shows a DAU figure, from the internal growth dashboard to the weekly investor update, reads numbers that were produced by this function, so its rules define what "active" means for the whole company.
+
+The analytics service is a small TypeScript codebase that runs as a scheduled job and as a backend for the dashboard. It is owned by the data platform team, which has two engineers and one analyst. Other teams consume its output but do not change its code directly; they open requests with the data platform team when they believe a number is wrong or when they need a new metric.
+
+This module was rewritten in the current quarter. The previous version was a long SQL query that had grown hard to review, and different dashboards had started applying slightly different filters on top of it, so the same day could show three different DAU numbers depending on where you looked. The rewrite moves all of the counting rules into one pure TypeScript function with unit tests, and every consumer now calls the same code. The remaining sections describe the inputs, the counting rules, and how the function is used.

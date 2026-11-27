@@ -1,0 +1,7 @@
+{
+  "id": "T04-upload-filename",
+  "title": "Upload filename check",
+  "category": "validation",
+  "functionName": "validateUpload",
+  "signature": "export interface UploadFile {\n  name: string;\n  sizeBytes: number;\n  mimeType: string;\n}\n\nexport type UploadCheck =\n  | { ok: true; extension: string }\n  | { ok: false; errors: string[] };\n\nexport function validateUpload(file: UploadFile): UploadCheck;"
+}

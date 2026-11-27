@@ -1,0 +1,50 @@
+{
+  "_comment": "Frozen for the main study via `pnpm freeze` (config/freeze-manifest.json). Pilot-driven changes are listed in docs/PILOT.md.",
+  "model": {
+    "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "runtime": "ollama",
+    "servedName": "qwen3-coder:30b",
+    "quantization": "Q4_K_M",
+    "revision": "ollama digest 06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "baseUrl": "http://localhost:11434"
+  },
+  "generation": {
+    "temperature": 0.6,
+    "topP": 0.95,
+    "topK": 20,
+    "repeatPenalty": 1.05,
+    "maxTokens": 2048,
+    "contextWindow": 16384,
+    "baselineSeeds": [
+      101,
+      202,
+      303
+    ],
+    "reminderSeed": 404,
+    "requestTimeoutMs": 900000,
+    "_note": "topK and repeatPenalty are the Ollama Modelfile defaults for this model (not set in the proposal); stated explicitly so the effective configuration is recorded."
+  },
+  "positions": [
+    1,
+    5,
+    10,
+    15,
+    20
+  ],
+  "middlePosition": 10,
+  "endPositions": [
+    1,
+    20
+  ],
+  "targetInputTokens": 8000,
+  "orderSeed": 20261127,
+  "evaluation": {
+    "timeoutMs": 20000,
+    "strict": true
+  },
+  "analysis": {
+    "bootstrapResamples": 10000,
+    "bootstrapSeed": 5090,
+    "followUpTriggerPoints": 5
+  }
+}

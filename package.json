@@ -1,0 +1,26 @@
+{
+  "name": "lost-in-the-middle-code",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.23.3"
+  },
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "validate-tasks": "node src/cli/validate-tasks.ts",
+    "build-prompts": "node src/cli/build-prompts.ts",
+    "count-tokens": "uv run scripts/count_tokens.py",
+    "generate": "node src/cli/generate.ts",
+    "score": "node src/cli/score.ts",
+    "analyze": "node src/cli/analyze.ts",
+    "plot": "node src/cli/plot.ts",
+    "freeze-env": "node src/cli/freeze-env.ts",
+    "freeze": "node src/cli/freeze.ts",
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

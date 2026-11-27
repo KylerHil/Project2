@@ -1,0 +1,6 @@
+node_modules/
+# Per-generation working directories (solution + tests + compiled output). Recreated by `pnpm score`.
+runs/
+.venv/
+__pycache__/
+.DS_Store

@@ -1,0 +1,9 @@
+## Purity
+
+`latencyReport` is a pure function. It must not modify the `samples` array it receives, and it must not modify any sample object inside it. In particular, sorting must never be applied to the input array or to any array that is shared with the caller; an implementation that needs durations in order must collect them into a new array first and sort that new array. Callers often pass the same batch to several consumers in turn, and some of them pass frozen arrays, so modifying the input either corrupts other consumers or throws a `TypeError`. Reading the input freely is always fine.
+
+The function has no side effects. It does not log, write files, send metrics, call the network, read environment variables, or read the current time. It keeps no state between calls: there are no module-level caches, counters or memoised results. Calling it twice with the same input must give deeply equal results, and calling it with one batch must never influence the result for another batch.
+
+Each call returns new row objects in a new array. The caller is allowed to modify the returned rows, for example the dashboard adds display-only fields before rendering, and such changes must never affect later calls. Returning cached or shared row objects would therefore be a bug even if the numbers happened to be correct.
+
+Purity is also what makes the function easy to test. The unit tests construct small arrays of samples by hand, call `latencyReport`, and compare the result with an expected array using deep equality. There is no need for a fake gateway, a clock, or a mocked collector. A new implementation that requires any setup beyond calling the function with an array is considered a regression by the platform team. Code reviewers check specifically for calls to `sort`, `reverse` or `splice` on anything derived directly from the input, because those are the usual sources of accidental mutation in this kind of code.

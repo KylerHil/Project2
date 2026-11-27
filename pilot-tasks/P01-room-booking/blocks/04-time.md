@@ -1,0 +1,9 @@
+## Time representation
+
+All times are integers counting minutes since the Unix epoch, in UTC. A value of `29000000`, for example, falls in early 2025. The front end converts local times from the user's browser into this representation before calling the backend, and the import job converts the legacy system's local timestamps in the same way, so `canBook` never needs to deal with time zones, daylight saving changes, leap seconds or date strings. Values are always safe integers, never fractional and never `NaN`.
+
+Minutes were chosen as the unit because no clinic schedules anything with a finer granularity, and because integer minutes avoid the rounding problems the team had when the first prototype used JavaScript `Date` objects. An appointment from 09:00 to 09:30 local time is therefore two integers that differ by exactly 30. Arithmetic on these values, including subtraction to obtain a duration, is exact and may be done with ordinary number operations.
+
+Because every value is in UTC, appointments that span midnight local time, or that span the night a daylight saving change happens, need no special handling. Two appointments in the same room at the same moment always have overlapping integer values, regardless of which site's local time zone they were entered in.
+
+Some older tickets mention seconds-based timestamps. Those were removed in an early version and must not be reintroduced; if you find a test helper that multiplies by 60, it belongs to the legacy import adapter and not to this function. `canBook` must not convert, round or validate the scale of the numbers it receives. It must also never read the current time: whether an appointment lies in the past or the future is irrelevant to the decision, and past appointments are checked exactly like future ones. The web form prevents users from creating appointments in the past, but the import job deliberately replays history.

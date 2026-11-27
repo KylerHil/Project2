@@ -1,0 +1,7 @@
+{
+  "id": "T17-daily-active-users",
+  "title": "Daily active users",
+  "category": "aggregation",
+  "functionName": "dailyActiveUsers",
+  "signature": "export interface ActivityEvent {\n  userId: string;\n  type: \"session_start\" | \"screen_view\" | \"habit_logged\" | \"push_received\" | \"app_backgrounded\";\n  date: string;\n}\n\nexport interface User {\n  id: string;\n  email: string;\n  status: \"active\" | \"deleted\";\n}\n\nexport function dailyActiveUsers(events: readonly ActivityEvent[], users: readonly User[]): Record<string, number>;"
+}

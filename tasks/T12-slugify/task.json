@@ -1,0 +1,7 @@
+{
+  "id": "T12-slugify",
+  "title": "Article URL slug generation",
+  "category": "transformation",
+  "functionName": "slugify",
+  "signature": "export function slugify(title: string): string;"
+}

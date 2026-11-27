@@ -1,0 +1,9 @@
+## Project overview
+
+Harbor is the internal deployment platform used by the engineering organisation of a mid-sized logistics software company. Every service that runs on Harbor describes its runtime configuration in a YAML document checked into its repository: database connection details, feature switches, timeouts, worker pool sizes, upstream endpoints and so on. Harbor reads that document when a service is deployed, merges in environment-specific overrides, and makes the result available to the running service through the settings store.
+
+The settings store is a key-value database. It is fast, replicated, audited and well understood by the operations team, but it has one important limitation: it stores only flat keys with scalar values. It has no notion of nested objects or lists. Before a configuration document can be written to the store, it has to be flattened, so that every scalar value in the document ends up under a single string key that describes where in the document it came from.
+
+The `flattenConfig` function performs that flattening. It takes the parsed configuration document, which is a plain JavaScript object produced by the YAML parser, and returns a new plain object whose keys are flattened paths and whose values are the scalar values from the document. The same function is used by the deploy pipeline when it writes to the store, by the configuration diff view in the Harbor web console, and by the command-line tool that engineers use to look up a single setting.
+
+Because all three of those tools show flattened keys to people, the exact shape of the keys matters a great deal. Engineers copy keys from the diff view into the command-line tool, operators search for keys in the audit log, and alerting rules refer to keys by name. Any change in how keys are spelled is a breaking change for all of them, so the rules in this specification are precise on purpose and must be followed exactly.

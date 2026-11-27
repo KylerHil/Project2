@@ -1,0 +1,7 @@
+{
+  "id": "T11-csv-records",
+  "title": "Customer CSV row parsing",
+  "category": "transformation",
+  "functionName": "parseCustomerRows",
+  "signature": "export type Plan = \"free\" | \"pro\" | \"enterprise\";\n\nexport interface Customer {\n  id: string;\n  name: string;\n  email: string;\n  plan: Plan;\n  phone: string | null;\n  company: string | null;\n  notes: string | null;\n}\n\nexport function parseCustomerRows(rows: string[][], header: string[]): Customer[];"
+}

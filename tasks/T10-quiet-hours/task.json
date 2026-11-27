@@ -1,0 +1,7 @@
+{
+  "id": "T10-quiet-hours",
+  "title": "Calendar reminder scheduling",
+  "category": "scheduling",
+  "functionName": "scheduleReminder",
+  "signature": "export type EventKind = \"meeting\" | \"deadline\" | \"birthday\";\n\nexport interface CalendarEvent {\n  id: string;\n  kind: EventKind;\n  startsAt: number;\n  allDay: boolean;\n  createdAt: number;\n}\n\nexport interface ReminderPrefs {\n  defaultLeadMinutes: number;\n  leadByKind: Partial<Record<EventKind, number>>;\n}\n\nexport function scheduleReminder(event: CalendarEvent, prefs: ReminderPrefs): number;"
+}

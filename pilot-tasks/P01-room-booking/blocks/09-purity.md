@@ -1,0 +1,9 @@
+## Purity
+
+`canBook` must not modify the `existing` array, any appointment object in it, or the candidate. Callers reuse the same array for many calls in a row, for example when the import job checks hundreds of records against everything stored so far, and the web form keeps the candidate object in its own state. Sorting the array in place, deleting entries, adding helper properties to objects, or normalising fields would all corrupt the caller's data. Tests pass frozen arrays and frozen objects to detect accidental mutation, so any write will throw in strict mode.
+
+The function has no side effects. It does not log, write files, call the network, touch the database, emit metrics, or read the current time or any environment variable. Observability is handled by the endpoint and the import job, which log the inputs and the result themselves when they need to. Adding a `console.log` for debugging and forgetting to remove it has caused noisy production logs before, so reviewers reject any output from this module.
+
+Calling it twice with the same input must give the same answer. There must be no module-level state, no memoisation across calls, and no randomness. If an implementation wants to build a helper structure such as a map from room id to appointments, it must build it inside the call from the arguments and discard it afterwards. The function must also not depend on the order in which callers invoke it: checking record A and then record B must give the same results as checking B and then A against the same existing list.
+
+Purity is what makes the shared logic trustworthy. The endpoint, the import job and the consistency report all call `canBook` with the data they have loaded, and the team can reason about each caller in isolation because the function cannot affect anything outside its return value. It also lets the unit tests run without any setup, database fixtures or mocks.

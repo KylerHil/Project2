@@ -1,0 +1,7 @@
+{
+  "id": "T15-camel-payload",
+  "title": "Convert snake_case response payloads to camelCase",
+  "category": "transformation",
+  "functionName": "toCamelPayload",
+  "signature": "export function toCamelPayload(payload: unknown): unknown;"
+}

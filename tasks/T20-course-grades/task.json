@@ -1,0 +1,7 @@
+{
+  "id": "T20-course-grades",
+  "title": "Course grade calculation",
+  "category": "aggregation",
+  "functionName": "courseGrades",
+  "signature": "export interface Student {\n  id: string;\n  name: string;\n  status: \"enrolled\" | \"withdrawn\" | \"audit\";\n  quizzes: number[];\n  assignments: number[];\n  exam: number | null;\n}\n\nexport interface Weights {\n  quizzes: number;\n  assignments: number;\n  exam: number;\n}\n\nexport interface GradeRow {\n  studentId: string;\n  name: string;\n  quizAverage: number | null;\n  assignmentAverage: number | null;\n  examScore: number | null;\n  finalPercent: number;\n  letter: \"A\" | \"B\" | \"C\" | \"D\" | \"F\";\n}\n\nexport function courseGrades(students: readonly Student[], weights: Weights): GradeRow[];"
+}

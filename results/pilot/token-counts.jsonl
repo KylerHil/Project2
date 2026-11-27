@@ -1,0 +1,15 @@
+{"promptId": "P01-room-booking@1:baseline", "taskId": "P01-room-booking", "position": 1, "condition": "baseline", "inputTokens": 7765, "keyTokenStart": 40, "keyTokenEnd": 137}
+{"promptId": "P01-room-booking@5:baseline", "taskId": "P01-room-booking", "position": 5, "condition": "baseline", "inputTokens": 7765, "keyTokenStart": 1660, "keyTokenEnd": 1757}
+{"promptId": "P01-room-booking@10:baseline", "taskId": "P01-room-booking", "position": 10, "condition": "baseline", "inputTokens": 7765, "keyTokenStart": 3651, "keyTokenEnd": 3748}
+{"promptId": "P01-room-booking@15:baseline", "taskId": "P01-room-booking", "position": 15, "condition": "baseline", "inputTokens": 7765, "keyTokenStart": 5630, "keyTokenEnd": 5727}
+{"promptId": "P01-room-booking@20:baseline", "taskId": "P01-room-booking", "position": 20, "condition": "baseline", "inputTokens": 7765, "keyTokenStart": 7548, "keyTokenEnd": 7645}
+{"promptId": "P02-title-case@1:baseline", "taskId": "P02-title-case", "position": 1, "condition": "baseline", "inputTokens": 7918, "keyTokenStart": 40, "keyTokenEnd": 161}
+{"promptId": "P02-title-case@5:baseline", "taskId": "P02-title-case", "position": 5, "condition": "baseline", "inputTokens": 7918, "keyTokenStart": 1631, "keyTokenEnd": 1752}
+{"promptId": "P02-title-case@10:baseline", "taskId": "P02-title-case", "position": 10, "condition": "baseline", "inputTokens": 7918, "keyTokenStart": 3838, "keyTokenEnd": 3958}
+{"promptId": "P02-title-case@15:baseline", "taskId": "P02-title-case", "position": 15, "condition": "baseline", "inputTokens": 7918, "keyTokenStart": 5752, "keyTokenEnd": 5872}
+{"promptId": "P02-title-case@20:baseline", "taskId": "P02-title-case", "position": 20, "condition": "baseline", "inputTokens": 7918, "keyTokenStart": 7722, "keyTokenEnd": 7842}
+{"promptId": "P03-cart-shipping@1:baseline", "taskId": "P03-cart-shipping", "position": 1, "condition": "baseline", "inputTokens": 7994, "keyTokenStart": 40, "keyTokenEnd": 132}
+{"promptId": "P03-cart-shipping@5:baseline", "taskId": "P03-cart-shipping", "position": 5, "condition": "baseline", "inputTokens": 7994, "keyTokenStart": 1723, "keyTokenEnd": 1815}
+{"promptId": "P03-cart-shipping@10:baseline", "taskId": "P03-cart-shipping", "position": 10, "condition": "baseline", "inputTokens": 7994, "keyTokenStart": 3838, "keyTokenEnd": 3930}
+{"promptId": "P03-cart-shipping@15:baseline", "taskId": "P03-cart-shipping", "position": 15, "condition": "baseline", "inputTokens": 7994, "keyTokenStart": 5803, "keyTokenEnd": 5895}
+{"promptId": "P03-cart-shipping@20:baseline", "taskId": "P03-cart-shipping", "position": 20, "condition": "baseline", "inputTokens": 7994, "keyTokenStart": 7711, "keyTokenEnd": 7803}

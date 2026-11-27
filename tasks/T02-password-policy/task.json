@@ -1,0 +1,7 @@
+{
+  "id": "T02-password-policy",
+  "title": "Password policy check",
+  "category": "validation",
+  "functionName": "checkPassword",
+  "signature": "export interface PasswordContext {\n  username: string;\n  email: string;\n  role: \"member\" | \"admin\";\n}\n\nexport function checkPassword(password: string, context: PasswordContext): string[];"
+}

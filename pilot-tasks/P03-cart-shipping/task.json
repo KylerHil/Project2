@@ -1,0 +1,7 @@
+{
+  "id": "P03-cart-shipping",
+  "title": "Shopping cart totals",
+  "category": "aggregation",
+  "functionName": "cartTotal",
+  "signature": "export interface CartLine {\n  sku: string;\n  unitPriceCents: number;\n  quantity: number;\n}\n\nexport interface DiscountCode {\n  code: string;\n  kind: \"percent\" | \"fixed\";\n  amount: number;\n}\n\nexport interface Cart {\n  lines: readonly CartLine[];\n  discountCodes: readonly DiscountCode[];\n  shippingMethod: \"standard\" | \"express\";\n}\n\nexport interface CartTotal {\n  subtotalCents: number;\n  discountCents: number;\n  shippingCents: number;\n  totalCents: number;\n}\n\nexport function cartTotal(cart: Cart): CartTotal;"
+}

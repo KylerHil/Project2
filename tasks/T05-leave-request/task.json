@@ -1,0 +1,7 @@
+{
+  "id": "T05-leave-request",
+  "title": "Leave request validation",
+  "category": "validation",
+  "functionName": "validateLeaveRequest",
+  "signature": "export type LeaveType = \"annual\" | \"sick\" | \"unpaid\" | \"parental\";\n\nexport interface LeaveRequest {\n  id: string;\n  employeeId: string;\n  type: LeaveType;\n  startDate: string;\n  endDate: string;\n  halfDay: boolean;\n  submittedOn: string;\n}\n\nexport interface LeavePolicy {\n  allowedTypes: readonly LeaveType[];\n  minNoticeDays: number;\n  payrollLockedThrough: string | null;\n}\n\nexport interface LeaveError {\n  code: string;\n  message: string;\n}\n\nexport function validateLeaveRequest(req: LeaveRequest, policy: LeavePolicy): LeaveError[];"
+}

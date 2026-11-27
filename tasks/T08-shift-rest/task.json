@@ -1,0 +1,7 @@
+{
+  "id": "T08-shift-rest",
+  "title": "Shift assignment check",
+  "category": "scheduling",
+  "functionName": "canAssignShift",
+  "signature": "export interface Shift {\n  id: string;\n  workerId: string | null;\n  start: number;\n  end: number;\n  role: string;\n  status: \"scheduled\" | \"cancelled\";\n}\n\nexport interface Worker {\n  id: string;\n  roles: readonly string[];\n  maxWeeklyMinutes: number;\n  unavailable: readonly { start: number; end: number }[];\n}\n\nexport interface AssignmentCheck {\n  ok: boolean;\n  reasons: string[];\n}\n\nexport function canAssignShift(worker: Worker, shift: Shift, existingShifts: readonly Shift[]): AssignmentCheck;"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T14-flatten-config",
+  "title": "Flatten nested configuration into settings-store keys",
+  "category": "transformation",
+  "functionName": "flattenConfig",
+  "signature": "export type ConfigScalar = string | number | boolean | null;\n\nexport type ConfigValue = ConfigScalar | ConfigValue[] | ConfigObject;\n\nexport interface ConfigObject {\n  [key: string]: ConfigValue;\n}\n\nexport function flattenConfig(obj: ConfigObject): Record<string, ConfigScalar>;"
+}

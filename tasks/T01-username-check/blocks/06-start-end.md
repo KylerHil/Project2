@@ -1,0 +1,9 @@
+## First and last characters
+
+A username must begin with a letter. If the candidate's first character is a digit or a separator, the result is `INVALID_START`. A username must also end with a letter or a digit. If the candidate's last character is a separator, the result is `INVALID_END`.
+
+These rules exist for practical reasons. Names that begin with a digit were confused with numeric account ids in old moderation tools, which looked up `/u/12345` as an id rather than a name. Names that begin or end with a separator look broken in the middle of a sentence: a mention such as `@_fern_` is easy to misread, and a trailing period is often swallowed by email clients and chat apps when the profile address ends a sentence. Requiring a letter at the start also keeps sorted member lists readable for society secretaries, who export rosters to spreadsheets and sort them by name.
+
+The start rule is checked before the end rule. A candidate such as `_fern_` breaks both, and it is reported as `INVALID_START`. Both rules are checked only after the character rule, so a candidate such as `9 lives` is reported as `INVALID_CHARACTERS`, and only for candidates whose characters are all allowed. Both rules look at the candidate exactly as passed in; there is no trimming step that would move a different character into the first or last position.
+
+Uppercase and lowercase letters are both acceptable as first and last characters. Digits are acceptable at the end but not at the start, so `fern7` is fine while `7fern` is not. A single-letter first character followed by a separator, as in `a.b`, is fine as long as the rest of the name also follows the rules. There are no rules about the characters in the middle of the name beyond the character set and the separator rule. In particular, digits may appear anywhere after the first position, and a name may be mostly digits as long as it starts with a letter.

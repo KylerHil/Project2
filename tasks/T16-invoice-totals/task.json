@@ -1,0 +1,7 @@
+{
+  "id": "T16-invoice-totals",
+  "title": "Invoice subtotal, tax and total in cents",
+  "category": "aggregation",
+  "functionName": "invoiceTotals",
+  "signature": "export interface InvoiceLine {\n  sku: string;\n  quantity: number;\n  unitPriceCents: number;\n  taxCode: string;\n}\n\nexport interface InvoiceTotals {\n  subtotalCents: number;\n  taxCents: number;\n  totalCents: number;\n  taxByCode: Record<string, number>;\n}\n\nexport function invoiceTotals(lines: readonly InvoiceLine[], taxRates: Readonly<Record<string, number>>): InvoiceTotals;"
+}

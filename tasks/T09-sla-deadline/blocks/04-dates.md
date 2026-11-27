@@ -1,0 +1,9 @@
+## Dates and minutes
+
+Deskwise deliberately avoids JavaScript `Date` objects, time zones and timestamps in this module. Every point in time is a pair of a calendar date and a minute of that day, in the desk's own local wall-clock time. The intake service has already converted the opening time to desk-local time before the ticket is stored, so `slaDeadline` never converts between zones and never needs to think about daylight saving changes.
+
+Dates are strings in the exact form `"YYYY-MM-DD"`: a four-digit year, a two-digit month from 01 to 12 and a two-digit day that exists in that month, separated by hyphens. The proleptic Gregorian calendar applies, including leap years, so `"2024-02-29"` is a valid date and `"2023-02-29"` is not. Dates returned by the function use the same form, always zero-padded.
+
+To find the weekday of a date, or to step from one date to the next, implementations may use `Date.UTC` with the parsed year, month and day and read the result with the UTC getters, or may count days with plain integer arithmetic. Either approach gives correct results because UTC has no daylight saving transitions. Implementations must not parse date strings with `new Date("YYYY-MM-DD")` and then read local-time getters, because the result would depend on the time zone of the server running the code, which differs between developer machines and production.
+
+The `DeskCalendar` passed with each ticket has two fields. `deskId` identifies the desk and is not used in the calculation. `dates` is a list of `"YYYY-MM-DD"` strings that the operations team maintains for each desk in the admin console. The list may be empty, is not sorted, may contain the same date more than once, and may contain dates far in the past or the future. Its entries are always well-formed dates, because the admin console validates them on entry, so the function does not need to validate them.

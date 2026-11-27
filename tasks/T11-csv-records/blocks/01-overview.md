@@ -1,0 +1,9 @@
+## Project overview
+
+Ledgerline is a billing and subscription platform for small software companies. Its customers, who are themselves businesses, keep a list of their own end customers in Ledgerline so that they can issue invoices, track subscription plans and send payment reminders. Most of them start using Ledgerline by importing an existing customer list exported from a spreadsheet or from another tool, and they keep importing updated lists every few weeks as their sales team works in other systems.
+
+The `parseCustomerRows` function turns the rows of such an import file into `Customer` objects. It receives the rows after the CSV file has already been split into cells, together with the file's header row, and returns the list of customers that should be imported. It is the single place in the codebase where import rows are interpreted, and it is shared by the import wizard in the web app, the scheduled sync from cloud storage, and the public import API.
+
+The function does not read files, decode character sets, or deal with CSV quoting; that is done by a separate, well-tested parser that runs before it. It also does not write to the database, decide whether an imported customer updates an existing record, or show anything to the user. Its job is limited to interpreting cells: matching columns by name, cleaning up values, rejecting rows that cannot be imported, and producing clean objects in a consistent shape.
+
+The previous implementation was spread over three places, one per entry point, and each had slightly different rules. A file that imported cleanly through the wizard could fail through the API, and the same customer could end up with different values depending on how it was imported. Account managers spent a lot of time explaining these differences. This module replaces all three copies with one precisely specified function, and the rest of this specification describes its contract.

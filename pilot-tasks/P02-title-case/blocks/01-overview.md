@@ -1,0 +1,9 @@
+## Project overview
+
+Inkwell is the content management system used by a group of regional magazines covering food, travel, local business and culture. Around forty editors and freelance writers use it every day to draft articles, attach photos, schedule publication and manage the archive, which goes back to the late 1990s and holds more than 120,000 articles. Inkwell publishes to the magazines' websites, to RSS feeds, to the weekly email newsletters and to a print layout export used by the design team.
+
+The `toTitleCase` function turns a headline, as typed or imported by a writer, into the consistently capitalised form that appears on index pages, in navigation menus, in newsletter subject lines and in the browser tab. Writers type headlines in every style imaginable: all lower case on a phone, all capitals when they are excited, sentence case out of habit, or with stray double spaces pasted from a word processor. The magazines' house style requires headlines to be displayed in title case, and before this function existed the copy desk corrected each headline by hand, which was slow and inconsistent between magazines.
+
+The function takes the raw headline as a single string and returns the formatted headline as a new string. It does not look anything up, does not know which magazine an article belongs to, and does not consult the article body. All the information it needs is in the headline itself, and the rules in this document are enough to decide the output for any input.
+
+This document describes the behaviour that `toTitleCase` must have, together with the surrounding context that explains why. Some sections describe callers, operations and history and are background only; the rules that affect the output are stated explicitly where they apply. Where an older comment in the code base disagrees with this document, this document is correct. The copy desk has reviewed and approved every rule here, and changes go through them first.

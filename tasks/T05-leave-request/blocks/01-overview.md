@@ -1,0 +1,9 @@
+## Project overview
+
+Larkspur People is the HR suite used by a regional chain of veterinary practices, with about 1,900 employees spread over 60 practices and a small head office. The Time Away module lets employees ask for leave, lets practice managers approve or decline it, and feeds approved absences to the rota planner and to payroll. Before Time Away existed, leave was requested on paper forms and typed into a spreadsheet by practice managers, which led to frequent mistakes in pay and in staffing.
+
+`validateLeaveRequest` is the single place where the rules for a well-formed leave request are enforced. It receives one request and the leave policy that applies to the employee's contract, and returns a list of problems. An empty list means the request may be submitted for approval. A non-empty list means the request is rejected immediately and shown back to the employee with the reasons, without ever reaching a manager.
+
+The same function is used by every entry point into the module: the employee web portal, the mobile app, the bulk import used when a new practice joins the chain, and the nightly consistency job that re-checks open requests after a policy change. Keeping the rules in one function means the four entry points always agree, which was the main complaint about the previous system, where the mobile app and the web portal had drifted apart and accepted different requests.
+
+The function is deliberately narrow. It checks the request itself against the policy and against the calendar. It does not decide whether a manager should approve the request, whether the practice has enough cover on those days, or whether the employee has enough allowance left. Those questions are answered by other services after validation has passed, and they have their own owners and their own documentation. If you find yourself wanting to look up other employees, rotas or balances inside this function, the rule you are adding belongs somewhere else.

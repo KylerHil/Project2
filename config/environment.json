@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-11-27T22:53:37.518Z",
+  "ollamaVersion": "0.30.8",
+  "model": {
+    "servedName": "qwen3-coder:30b",
+    "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "sizeBytes": 18556700761,
+    "family": "qwen3moe",
+    "parameterSize": "30.5B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "modelfileParameters": "top_k                          20\ntop_p                          0.8\nrepeat_penalty                 1.05\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\nstop                           \"<|endoftext|>\"\ntemperature                    0.7"
+  },
+  "node": "v22.23.3",
+  "typescript": "Version 7.0.2",
+  "macos": "27.0.1",
+  "studyConfigSha256": "db38b26c65498e8d2fc54e267c168c763a8c0170472024c4a6cb39260277c391"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T07-monthly-recurrence",
+  "title": "Monthly recurrence expansion",
+  "category": "scheduling",
+  "functionName": "expandMonthly",
+  "signature": "export interface MonthlyRule {\n  startDate: string;\n  dayOfMonth: number;\n  intervalMonths: number;\n  endDate: string | null;\n  skipDates: readonly string[];\n}\n\nexport function expandMonthly(rule: MonthlyRule, count: number): string[];"
+}

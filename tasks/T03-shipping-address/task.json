@@ -1,0 +1,7 @@
+{
+  "id": "T03-shipping-address",
+  "title": "Shipping address validation",
+  "category": "validation",
+  "functionName": "validateAddress",
+  "signature": "export type ShippingMethod = \"standard\" | \"express\" | \"economy\";\n\nexport interface Address {\n  recipient: string;\n  line1: string;\n  line2: string;\n  city: string;\n  region: string;\n  postalCode: string;\n  country: string;\n  phone: string;\n}\n\nexport interface ValidationError {\n  field: keyof Address | \"method\";\n  code: string;\n}\n\nexport function validateAddress(address: Address, method: ShippingMethod): ValidationError[];"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "T18-latency-median",
+  "title": "Per-endpoint latency report",
+  "category": "aggregation",
+  "functionName": "latencyReport",
+  "signature": "export interface Sample {\n  method: string;\n  route: string;\n  durationMs: number;\n  status: number;\n  synthetic: boolean;\n}\n\nexport interface EndpointStats {\n  endpoint: string;\n  count: number;\n  minMs: number;\n  maxMs: number;\n  medianMs: number;\n}\n\nexport function latencyReport(samples: readonly Sample[]): EndpointStats[];"
+}

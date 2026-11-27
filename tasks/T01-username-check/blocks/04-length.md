@@ -1,0 +1,9 @@
+## Length limits
+
+A username must be between 3 and 20 characters long, inclusive. A candidate with fewer than 3 characters gets `TOO_SHORT`, and a candidate with more than 20 characters gets `TOO_LONG`. The empty string is simply too short; it is not treated as a separate case and it does not cause an error.
+
+Length is the JavaScript string length of the candidate exactly as passed in, measured before any other check. Leading or trailing spaces are not stripped and they count toward the length; such a candidate is then rejected by the character rule if it passes the length check. Because every allowed character is plain ASCII, the distinction between code units and visible characters does not matter for any name that could pass the full check. For names containing other characters, the length check still uses the plain string length, so a long name full of emoji may be reported as `TOO_LONG` rather than `INVALID_CHARACTERS`. That is accepted behaviour.
+
+The limits come from two places. The lower limit exists because two-letter names were heavily squatted on the old forum and caused endless disputes between societies over initials. The upper limit exists because usernames appear in narrow places, such as the mention autocomplete on phones and the printed seed packet labels that members can generate. Twenty characters is the longest name that fits on a seed label at the default font size.
+
+Separators count toward the length like any other character. A name such as `a.b` is three characters long and passes the length rule; whether it passes the other rules is decided by them. Product has asked several times for a higher upper limit for society names. The answer so far has been that societies get a separate group name field with its own longer limit, and member usernames stay at 20. If this changes, the change belongs in this function, the tests, and the front end's input `maxlength` attribute at the same time.

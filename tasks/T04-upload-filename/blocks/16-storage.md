@@ -1,0 +1,9 @@
+## Storage and the archive export
+
+Accepted files are stored in an object store under a generated key, not under their file name. The key is derived from the company, the property and a random document id, and the original name is stored as metadata next to the file. This means that two documents with the same name on the same property never overwrite each other, and the storage layer does not care what characters a name contains.
+
+File names come back into play whenever a document leaves Paperwell. When a user downloads a document, the download response uses the original name, so the file arrives on the user's computer with the name they expect. When a user downloads several documents at once, Paperwell builds a zip archive in which each document appears under its original name, adding a number in parentheses only when two names in the same archive are identical.
+
+The archive export is the most demanding consumer of names. Every management company receives a monthly export of all documents added or changed that month, because property records must be kept for several years and companies do not want to depend on Paperwell alone for that. The export writes each document under its original name into a folder per property and per month, together with a CSV index listing the name, size, upload date and uploader of every document. Companies receive the export through a secure file transfer and unpack it onto their own file servers, where office staff browse it with whatever file manager their computers provide.
+
+Because the export keeps original names, a problem with a single name can stop the monthly export for that company, and it then has to be fixed by hand by Paperwell support. The CSV index is also read by the companies' own spreadsheets and scripts, so its columns and their order are part of the export's contract and are documented in the customer help centre.

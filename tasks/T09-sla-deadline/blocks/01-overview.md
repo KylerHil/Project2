@@ -1,0 +1,9 @@
+## Project overview
+
+Deskwise is the help-desk platform used by a regional software vendor to handle support requests from its business customers. Customers open tickets by email, through the in-app chat widget, or by phone, and every ticket lands in a shared queue that a team of about forty support engineers works through during the day. Each customer contract promises a maximum response time for each ticket, and that promise is called the service level agreement, or SLA.
+
+The `slaDeadline` function computes the moment by which a ticket must receive its first response from an engineer. It is the only place in the codebase that turns a ticket's priority, support plan and opening time into a deadline. The queue dashboard, the breach notifier, the monthly SLA report and the customer portal all call it, so every part of the product shows the same deadline for the same ticket.
+
+The function works purely on calendar dates and minutes of the day. It does not know about engineers, teams, queues, or what happens after the deadline passes. It receives one ticket and the calendar for the desk that owns the ticket, and returns one deadline. Everything else, such as storing the deadline, sorting tickets by urgency, or alerting a team lead when a deadline is close, is done by the callers using the value this function returns.
+
+This module replaces an older implementation that lived inside the dashboard's front-end code. That version disagreed with the report in several corner cases, which caused customer complaints when the portal and the monthly report showed different deadlines for the same ticket. The rewrite moves the logic into a small, pure, well-tested backend module with a precisely specified contract. The rest of this specification describes that contract, the data the function receives, and how the surrounding system uses its result.

@@ -1,0 +1,7 @@
+{
+  "id": "P01-room-booking",
+  "title": "Room booking conflict check",
+  "category": "scheduling",
+  "functionName": "canBook",
+  "signature": "export interface Appointment {\n  id: string;\n  roomId: string;\n  start: number;\n  end: number;\n  status: \"confirmed\" | \"tentative\" | \"cancelled\";\n}\n\nexport function canBook(existing: readonly Appointment[], candidate: Appointment): boolean;"
+}

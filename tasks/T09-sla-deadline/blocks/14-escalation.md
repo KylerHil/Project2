@@ -1,0 +1,9 @@
+## Priority changes and escalation
+
+Tickets are frequently re-prioritised after they are opened. A customer may call to say that a problem has become more serious, or an engineer may find during triage that a ticket marked urgent is actually a feature request. Whenever the priority changes, the ticket service calls `slaDeadline` again with the updated ticket, and the new deadline replaces the old one.
+
+The deadline after a priority change is always computed from the original opening time, not from the time of the change. This is a deliberate product decision: customers are promised a response within a budget measured from when they first reported the problem, and raising the priority should never give the support team more time. As a consequence, raising a ticket from normal to urgent late in its life can produce a deadline that is already in the past; the dashboard then shows the ticket as breached immediately, which is the intended behaviour and prompts the team lead to act.
+
+Escalation to a second-level team does not affect the deadline either. Escalated tickets keep their original priority, plan, and opening time, and the second-level team inherits the same deadline. Escalation rules, such as which keywords route a ticket to the security team, live in the routing service and are outside the scope of this function.
+
+Plan changes behave differently from priority changes. A customer who upgrades from the standard plan to the premium plan gets premium budgets only for tickets opened after the upgrade; existing tickets keep the plan recorded on them. The ticket service enforces this by never rewriting the `plan` field of an existing ticket, so `slaDeadline` can simply use whatever plan the ticket carries. The same applies to downgrades. The function does not need to know when a contract changed, or which plan the customer has today.

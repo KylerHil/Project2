@@ -1,0 +1,7 @@
+{
+  "id": "T06-delivery-date",
+  "title": "Delivery date estimate",
+  "category": "scheduling",
+  "functionName": "estimateDelivery",
+  "signature": "export type ServiceLevel = \"express\" | \"standard\" | \"economy\";\n\nexport interface Order {\n  id: string;\n  orderDate: string;\n  orderMinute: number;\n  serviceLevel: ServiceLevel;\n  zone: 1 | 2 | 3;\n  giftWrap: boolean;\n  holidays: readonly string[];\n}\n\nexport function estimateDelivery(order: Order): string;"
+}

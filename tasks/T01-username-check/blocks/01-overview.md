@@ -1,0 +1,9 @@
+## Project overview
+
+Fernpost is a community platform for amateur gardeners, seed swappers and allotment societies. Members post photos of their plots, trade surplus seeds, and run small regional groups. Every member has a public username that appears on posts, in group rosters, in mention autocomplete, and in the profile address `fernpost.org/u/<username>`. Because usernames are so visible, the product team treats the signup check as core infrastructure rather than a form helper.
+
+The signup service is a small TypeScript package inside the main monorepo. It owns account creation, the email verification handshake, and the username rules. This document describes one function from that package, `checkUsername`, which decides whether a proposed username may be registered and, if not, why. The function is deliberately narrow: it receives the proposed name and the list of usernames that already exist, and it returns a result object with a single code. It does not talk to the database, does not reserve anything, and does not create the account. Those steps happen in the calling code once the check says the name is acceptable.
+
+The same function is called from several places: the live availability indicator on the signup form, the final submit handler, the rename flow in account settings, and the migration script that brings in members from partner societies. All of them must agree on the answer, which is why the rules live in one pure function instead of being repeated in the front end and the back end. When the rules change, they change here, and every caller picks up the change on the next deploy.
+
+The rest of this document covers the result format, each rule a username must satisfy, the order in which problems are reported, how callers use the function, and the expectations around style, testing and operations. Read all of it before changing the function; several rules were added after real incidents with confused or impersonated members.

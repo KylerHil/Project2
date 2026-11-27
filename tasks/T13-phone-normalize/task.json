@@ -1,0 +1,7 @@
+{
+  "id": "T13-phone-normalize",
+  "title": "Phone number normalisation to E.164",
+  "category": "transformation",
+  "functionName": "normalizePhone",
+  "signature": "export function normalizePhone(raw: string, defaultCountry: string): string | null;"
+}

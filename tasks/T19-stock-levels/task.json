@@ -1,0 +1,7 @@
+{
+  "id": "T19-stock-levels",
+  "title": "Warehouse stock levels from movements",
+  "category": "aggregation",
+  "functionName": "stockLevels",
+  "signature": "export type MovementStatus = \"posted\" | \"voided\";\n\nexport interface Receipt {\n  id: string;\n  kind: \"receipt\";\n  date: string;\n  status: MovementStatus;\n  warehouse: string;\n  sku: string;\n  quantity: number;\n}\n\nexport interface Shipment {\n  id: string;\n  kind: \"shipment\";\n  date: string;\n  status: MovementStatus;\n  warehouse: string;\n  sku: string;\n  quantity: number;\n}\n\nexport interface Transfer {\n  id: string;\n  kind: \"transfer\";\n  date: string;\n  status: MovementStatus;\n  from: string;\n  to: string;\n  sku: string;\n  quantity: number;\n}\n\nexport interface CustomerReturn {\n  id: string;\n  kind: \"return\";\n  date: string;\n  status: MovementStatus;\n  warehouse: string;\n  sku: string;\n  quantity: number;\n  condition: \"resellable\" | \"damaged\";\n}\n\nexport type Movement = Receipt | Shipment | Transfer | CustomerReturn;\n\nexport function stockLevels(movements: readonly Movement[]): Record<string, Record<string, number>>;"
+}

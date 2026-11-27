@@ -1,0 +1,9 @@
+## Purity and side effects
+
+`dailyActiveUsers` is a pure function. It must not modify the `events` array, the `users` array, or any event or user object, and it must not keep references to them after it returns. Tests pass frozen arrays and frozen objects, so any attempt to sort the input in place, delete entries, or add a field to an object will throw in strict mode and fail the test.
+
+The function has no side effects. It does not log, write files, send metrics, read environment variables, call the network, or read the current date or time. In particular, it must not use "today" to decide anything, for example to drop events that seem to be in the future; all date handling is based on the `date` strings in the events. Calling it twice with the same input must return equal results, and calling it with the same events and users on a different day must give the same answer as well.
+
+It must not use module-level mutable state such as caches or counters. The scheduled job and the dashboard backend both import the module, and the dashboard backend serves many requests concurrently in the same process. Shared state between calls caused a hard-to-find bug in an earlier analytics function, where a cache keyed by date returned results from a different request with a different set of users. Local variables created inside the call, such as maps and sets, are fine and expected.
+
+The function also must not throw for inputs that match the declared types. Unknown user ids, malformed dates, passive events, and empty lists are all normal and handled by the counting rules. The callers already validate the envelope of the data before calling the function, so it does not need defensive checks for `null` or `undefined` values, wrong field types, or missing fields; the type system guarantees those away for every caller in the codebase.

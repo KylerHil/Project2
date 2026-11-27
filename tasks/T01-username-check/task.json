@@ -1,0 +1,7 @@
+{
+  "id": "T01-username-check",
+  "title": "Signup username check",
+  "category": "validation",
+  "functionName": "checkUsername",
+  "signature": "export type UsernameCode =\n  | \"OK\"\n  | \"TOO_SHORT\"\n  | \"TOO_LONG\"\n  | \"INVALID_CHARACTERS\"\n  | \"INVALID_START\"\n  | \"INVALID_END\"\n  | \"CONSECUTIVE_SEPARATORS\"\n  | \"RESERVED\"\n  | \"TAKEN\";\n\nexport interface UsernameResult {\n  available: boolean;\n  code: UsernameCode;\n}\n\nexport function checkUsername(name: string, taken: readonly string[]): UsernameResult;"
+}

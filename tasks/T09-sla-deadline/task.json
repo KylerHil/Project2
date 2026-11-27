@@ -1,0 +1,7 @@
+{
+  "id": "T09-sla-deadline",
+  "title": "Support ticket SLA deadline",
+  "category": "scheduling",
+  "functionName": "slaDeadline",
+  "signature": "export type Priority = \"urgent\" | \"high\" | \"normal\" | \"low\";\nexport type SupportPlan = \"standard\" | \"premium\";\n\nexport interface Ticket {\n  id: string;\n  priority: Priority;\n  plan: SupportPlan;\n  openedDate: string;\n  openedMinute: number;\n}\n\nexport interface DeskCalendar {\n  deskId: string;\n  dates: readonly string[];\n}\n\nexport interface Deadline {\n  date: string;\n  minute: number;\n}\n\nexport function slaDeadline(ticket: Ticket, calendar: DeskCalendar): Deadline;"
+}

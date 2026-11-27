@@ -1,0 +1,9 @@
+## Project overview
+
+Tempo is a personal calendar app for phones and the web, used by a few hundred thousand people to keep track of meetings, deadlines and birthdays. Its most used feature, according to every survey the team has run, is the reminder: a push notification that arrives some time before an event so that the user does not forget it. Users rely on reminders more than on the calendar view itself, and a missing or badly timed reminder is the most common reason for a one-star review in the app stores.
+
+The `scheduleReminder` function decides when the reminder for a single event should be delivered. It receives the event and the user's reminder preferences and returns one time, as an integer minute in the user's local time. The notification service stores that time and sends the push notification when it arrives. The function is the only place in the codebase that turns an event and a set of preferences into a delivery time, so the web app, the phone apps and the backend all agree on when a reminder will appear.
+
+The function does not send anything itself, does not know about devices or push tokens, and does not look at other events in the user's calendar. It does one calculation for one event. Delivery, retries, grouping of several reminders into one notification, and the text of the notification are handled elsewhere, and are described here only where they explain why the calculation works the way it does.
+
+This module replaces a set of scattered calculations in the old mobile clients, which each computed reminder times on the device. Those copies disagreed in several corner cases, and users with both a phone and a tablet sometimes received the same reminder twice at slightly different times. Moving the calculation to one shared, pure function was the main goal of the current release.
