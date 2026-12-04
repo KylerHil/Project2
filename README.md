@@ -10,7 +10,7 @@ CS 5090 Project 2. One key requirement is moved through a long TypeScript specif
 | `prompts/` | Fixed request wrapper and the two reminder formats. |
 | `tasks/<id>/`, `pilot-tasks/<id>/` | `task.json` (signature), `blocks/01..19-*.md`, `key.md`, `reference.ts`, `tests/{general,key}.test.ts`, `mutants/{key,general}-*.ts` |
 | `src/` | Prompt builder, model client, code extractor, sandboxed evaluator, CLIs. |
-| `docs/` | Task authoring rules (`TASK-AUTHORING.md`) and pilot notes (`PILOT.md`). |
+| `docs/` | Task authoring rules (`TASK-AUTHORING.md`), pilot notes (`PILOT.md`) and the AI-use log (`ai-use-log.md`). |
 | `results/<stage>/` | `prompts.jsonl`, `generations.jsonl` (raw, append-only), `scores.jsonl`, `analysis.json`. |
 | `runs/` | Per-generation working directories (ignored by git; recreated by scoring). |
 
@@ -61,3 +61,7 @@ node posthoc/breakdown.ts --stage baseline-exportfix
 ```
 
 Gates: `pnpm typecheck`, `pnpm test`, `pnpm validate-tasks`.
+
+## AI use
+
+I designed the study and wrote the tasks. Claude Code wrote the code. The log is [`docs/ai-use-log.md`](docs/ai-use-log.md).

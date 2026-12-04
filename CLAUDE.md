@@ -9,6 +9,7 @@ CS 5090 Project 2: a lost-in-the-middle study on code generation. One key requir
 - **New analyses go in `posthoc/`.** They write to their own stage, such as `results/baseline-exportfix/`, and are labelled post-hoc everywhere they are reported.
 - **Run directories go in `runs/`.** Don't put them in a temp folder.
 - **Don't commit.** I commit myself.
+- **AI-use log (`docs/ai-use-log.md`).** Add a row only for a meaningful interaction: one that saved real time, was wrong, needed a fix, or shaped a decision. 
 
 ## Commands
 
