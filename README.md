@@ -58,6 +58,11 @@ node posthoc/rescore-missing-export.ts --stage baseline   # adds a missing `expo
 pnpm analyze --stage baseline-exportfix
 node posthoc/breakdown.ts --stage baseline                # outcomes, compile errors, per-task table, repeats, ignored vs attempted
 node posthoc/breakdown.ts --stage baseline-exportfix
+
+# follow-up: why did block 1 do worst? (design in docs/FRONT-FOLLOWUP.md; needs Ollama)
+node posthoc/front-followup.ts generate   # blocks 1, 2, 4 x 3 new seeds -> results/front-followup/
+node posthoc/front-followup.ts score
+node posthoc/front-followup.ts report
 ```
 
 Gates: `pnpm typecheck`, `pnpm test`, `pnpm validate-tasks`.
