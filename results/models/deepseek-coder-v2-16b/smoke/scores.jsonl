@@ -1,0 +1,3 @@
+{"id":"T07-monthly-recurrence@15:deepseek-coder-v2-16b#1","taskId":"T07-monthly-recurrence","position":15,"repeat":1,"compiled":false,"generalPass":false,"keyPass":false,"outcome":"compile_error","exportPatched":false,"fixedKeyPass":false,"label":"no_code"}
+{"id":"T17-daily-active-users@5:deepseek-coder-v2-16b#0","taskId":"T17-daily-active-users","position":5,"repeat":0,"compiled":false,"generalPass":false,"keyPass":false,"outcome":"compile_error","exportPatched":false,"fixedKeyPass":false,"label":"no_code"}
+{"id":"T16-invoice-totals@15:deepseek-coder-v2-16b#2","taskId":"T16-invoice-totals","position":15,"repeat":2,"compiled":true,"generalPass":false,"keyPass":false,"outcome":"both_fail","exportPatched":false,"fixedKeyPass":false,"label":"attempted"}

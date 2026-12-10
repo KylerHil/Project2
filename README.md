@@ -63,6 +63,15 @@ node posthoc/breakdown.ts --stage baseline-exportfix
 node posthoc/front-followup.ts generate   # blocks 1, 2, 4 x 3 new seeds -> results/front-followup/
 node posthoc/front-followup.ts score
 node posthoc/front-followup.ts report
+
+# does the key rule coming before/after the block it depends on matter? (no new generations)
+python3 posthoc/dependency.py              # -> results/dependency-analysis.json
+
+# same frozen tasks, prompts, seeds and scoring on two more models (needs Ollama)
+# models: gpt-oss-20b (gpt-oss:20b, low reasoning, 6,144 output tokens), deepseek-coder-v2-16b
+node posthoc/models.ts generate --model gpt-oss-20b   # -> results/models/gpt-oss-20b/
+node posthoc/models.ts score --model gpt-oss-20b
+node posthoc/models.ts report --model gpt-oss-20b
 ```
 
 Gates: `pnpm typecheck`, `pnpm test`, `pnpm validate-tasks`.
