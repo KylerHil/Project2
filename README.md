@@ -72,6 +72,7 @@ python3 posthoc/dependency.py              # -> results/dependency-analysis.json
 node posthoc/models.ts generate --model gpt-oss-20b   # -> results/models/gpt-oss-20b/
 node posthoc/models.ts score --model gpt-oss-20b
 node posthoc/models.ts report --model gpt-oss-20b
+node posthoc/plot-models.ts                           # -> results/figures/position-curve-models.svg (all three models)
 ```
 
 Gates: `pnpm typecheck`, `pnpm test`, `pnpm validate-tasks`.

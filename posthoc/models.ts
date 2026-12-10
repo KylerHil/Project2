@@ -202,9 +202,16 @@ function report() {
   const P = cfg.positions;
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const out: Record<string, unknown> = { model: slug, settings: spec, generations: scores.length, tasks: taskIds.length };
-  for (const key of ["keyPass", "fixedKeyPass", "compiled"] as const) {
+  const metric = {
+    keyPass: (s: Score) => s.keyPass,
+    fixedKeyPass: (s: Score) => s.fixedKeyPass,
+    compiled: (s: Score) => s.compiled,
+    generalPass: (s: Score) => s.generalPass,
+    fullPass: (s: Score) => s.outcome === "pass",
+  };
+  for (const key of Object.keys(metric) as (keyof typeof metric)[]) {
     const cell = new Map<string, number>();
-    for (const t of taskIds) for (const p of P) cell.set(`${t}@${p}`, mean(scores.filter((s) => s.taskId === t && s.position === p).map((s) => Number(s[key]))));
+    for (const t of taskIds) for (const p of P) cell.set(`${t}@${p}`, mean(scores.filter((s) => s.taskId === t && s.position === p).map((s) => Number(metric[key](s)))));
     const stats = (ids: string[]) => {
       const r = P.map((p) => mean(ids.map((t) => cell.get(`${t}@${p}`)!)));
       const at = (p: number) => r[P.indexOf(p)]!;
